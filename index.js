@@ -1,4 +1,5 @@
 const express = require("express");
+const cors = require("cors");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const propertyRoutes = require("./routes/propertyRoutes");
@@ -9,6 +10,7 @@ const index = express();
 const port = process.env.PORT || 5000;
 
 // Middleware
+index.use(cors()); // Allow all origins for now
 index.use(express.json());
 
 // Routes
